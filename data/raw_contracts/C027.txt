@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C027
+
+Klient: ChmuraPro Sp. z o.o., branza: Uslugi chmurowe / infrastruktura IT.
+Przedmiot umowy: abonament API (limit zapytan miesiecznych), wolumen 80 jednostek, wartosc kontraktu 12,312 PLN.
+
+Warunki handlowe: rabat 22.9% od ceny cennikowej, termin platnosci 60 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Klient porownywal oferty trzech dostawcow i negocjowal glownie cene jednostkowa.
+
+Decyzja: Brak precedensu dla rabatu 22.9% w tym segmencie przy wolumenie 80; eskalacja zakonczona odmowa.
+Data podpisania / decyzji: 2025-09-11.

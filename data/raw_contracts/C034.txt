@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C034
+
+Klient: TaskFlow Group, branza: SaaS B2B (narzedzia do zarzadzania projektami).
+Przedmiot umowy: wsparcie techniczne premium, wolumen 80 jednostek, wartosc kontraktu 38,264 PLN.
+
+Warunki handlowe: rabat 10.0% od ceny cennikowej, termin platnosci 90 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Szybka transakcja pod koniec kwartalu; klientowi zalezalo na terminie wdrozenia.
+
+Decyzja: Termin platnosci 90 dni powyzej limitu 60 dni bez uzasadnienia biznesowego - odrzucono po analizie ryzyka finansowego.
+Data podpisania / decyzji: 2023-08-05.

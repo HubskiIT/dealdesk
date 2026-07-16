@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C025
+
+Klient: FakturaPay Polska, branza: Fintech (platnosci B2B).
+Przedmiot umowy: abonament API (limit zapytan miesiecznych), wolumen 80 jednostek, wartosc kontraktu 26,091 PLN.
+
+Warunki handlowe: rabat 1.6% od ceny cennikowej, termin platnosci 21 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Oferta skladana w przetargu ograniczonym, konkurencja agresywnie zeszla z ceny.
+
+Decyzja: Wysoki wolumen (80 jednostek) i termin platnosci 21 dni kompensuja rabat 1.6% - zatwierdzono zgodnie z polityka.
+Data podpisania / decyzji: 2023-03-24.

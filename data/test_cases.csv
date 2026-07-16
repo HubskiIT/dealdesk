@@ -2,17 +2,17 @@ case_id,client_name,product,discount_pct,payment_terms_days,volume,contract_valu
 T01,Nordwind Sp. z o.o.,licencja SaaS (subskrypcja roczna),5,30,120,90000,approve,Niski rabat w progu automatycznej akceptacji
 T02,BlueOcean Logistics,dostawa sprzetu i serwis,8,45,200,150000,approve,Rabat <=10%, termin standardowy
 T03,Vertex Analytics,abonament API (limit zapytan miesiecznych),10,30,80,60000,approve,Rabat dokladnie na progu 10%
-T04,Kappa Retail,platforma szkoleniowa (per uzytkownik),15,45,150,120000,escalate,Rabat 10-20% bez wyraznego precedensu -> eskalacja
+T04,Kappa Retail,platforma szkoleniowa (per uzytkownik),15,45,150,120000,approve,Rabat 10-20% z precedensem o identycznym wolumenie (C028/C030: 13.5% przy 150 jedn.)
 T05,Sigma Manufacturing,czesci zamienne / serwis,18,30,600,400000,approve,Rabat w widelkach ale wysoki wolumen + szybki termin
 T06,Helios Cloud,uslugi chmurowe / infrastruktura IT,25,30,800,650000,approve,Rabat >20% skompensowany wysokim wolumenem i terminem <=30
 T07,Aurora Fintech,fintech (platnosci B2B),28,60,200,300000,escalate,Rabat >20% bez wystarczajacego wolumenu -> eskalacja
 T08,Delta HR,HR-tech (rekrutacja i onboarding),12,75,100,80000,escalate,Rabat 10-20% + termin >60 dni (ryzyko finansowe)
 T09,Meridian Security,cyberbezpieczenstwo (ochrona endpointow),22,50,300,350000,counter_propose,Rabat lekko >20%, wolumen srednii - proponuj korekte warunkow
-T10,Cobalt Marketing,marketing automation,20,40,250,200000,escalate,Rabat na granicy 20%, sredni wolumen
+T10,Cobalt Marketing,marketing automation,20,40,250,200000,counter_propose,Rabat na gornej granicy 20%; najblizszy precedens C045 to 18.3% przy tym wolumenie -> korekta warunkow
 T11,Everest Edu,edukacja korporacyjna / e-learning,7,90,300,140000,escalate,Niski rabat ale termin 90 dni -> flaga ryzyka
 T12,Pallas Data,analityka danych i BI,30,25,900,700000,approve,Bardzo wysoki rabat ale bardzo wysoki wolumen + szybki termin
 T13,Titan Industrial,produkcja przemyslowa (czesci zamienne),35,60,150,250000,escalate,Skrajnie wysoki rabat, sredni wolumen, dlugi termin
-T14,Lumen SaaS,licencja SaaS (subskrypcja roczna),16,30,180,130000,counter_propose,Rabat 10-20% blisko akceptowalnego - mozliwa kontrpropozycja
+T14,Lumen SaaS,licencja SaaS (subskrypcja roczna),16,30,180,130000,approve,Rabat 10-20% z precedensami w pasmie wolumenu (C033: 14.6% przy 300, C045: 18.3% przy 250)
 T15,Orion Logistics,logistyka i dostawy,9,65,220,160000,escalate,Rabat niski ale termin >60 dni
 T16,Zenit Cloud,uslugi chmurowe / infrastruktura IT,3,15,50,40000,approve,Bardzo niski rabat, krotki termin - pewny approve
 T17,Falcon HR,HR-tech (rekrutacja i onboarding),24,30,550,420000,approve,Rabat >20% ale wolumen >500 i termin <=30

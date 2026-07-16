@@ -1,6 +1,6 @@
-"""Streamlit UI dla DealDesk.
+"""Streamlit UI for DealDesk.
 
-Uruchomienie:
+Run:
     streamlit run app/main.py
 """
 
@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 load_dotenv()
 sys.path.insert(0, ".")
 
+from pipeline.demo import is_demo_mode  # noqa: E402
 from pipeline.evaluator import evaluate_offer  # noqa: E402
 from pipeline.schema import Offer  # noqa: E402
 
@@ -26,6 +27,13 @@ st.set_page_config(page_title="DealDesk", page_icon="🤝", layout="centered")
 
 st.title("🤝 DealDesk")
 st.caption("Ocena ofert handlowych B2B względem polityki cenowej i historii kontraktów (RAG + Claude).")
+
+if is_demo_mode():
+    st.info(
+        "**Tryb demo** — ocena regułowa bez wywołań API (retrieval po parametrach, "
+        "decyzja z reguł polityki). Ustaw klucze w `.env` i uruchom bez `DEALDESK_DEMO`, "
+        "aby użyć pełnego pipeline'u RAG + Claude."
+    )
 
 with st.form("offer_form"):
     st.subheader("Nowa oferta")
@@ -41,9 +49,17 @@ with st.form("offer_form"):
 
     submitted = st.form_submit_button("Oceń ofertę", type="primary", use_container_width=True)
 
-if submitted:
-    if not os.environ.get("ANTHROPIC_API_KEY") or not os.environ.get("OPENAI_API_KEY"):
-        st.error("Brak kluczy API. Ustaw ANTHROPIC_API_KEY i OPENAI_API_KEY w pliku .env.")
+# ?autorun=1 evaluates the pre-filled example on page load (useful for demo links).
+autorun = st.query_params.get("autorun") == "1"
+
+if submitted or autorun:
+    if not is_demo_mode() and (
+        not os.environ.get("ANTHROPIC_API_KEY") or not os.environ.get("OPENAI_API_KEY")
+    ):
+        st.error(
+            "Brak kluczy API. Ustaw ANTHROPIC_API_KEY i OPENAI_API_KEY w pliku .env, "
+            "albo uruchom w trybie demo: DEALDESK_DEMO=1 streamlit run app/main.py"
+        )
         st.stop()
 
     offer = Offer(

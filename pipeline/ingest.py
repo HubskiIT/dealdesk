@@ -1,8 +1,8 @@
-"""Wczytanie kontraktow z CSV + plikow tekstowych, embedding i zapis do Chroma.
+"""Load contracts from CSV + text files, embed them, and store in Chroma.
 
-Kazdy kontrakt staje sie jednym dokumentem w kolekcji: tresc = metadane + pelny
-tekst kontraktu + approval_notes. Metadane liczbowe (rabat, termin, wolumen, approved)
-zapisujemy w payloadzie, zeby moc pre-filtrowac w retrieverze.
+Each contract becomes one document in the collection: content = metadata + full
+contract text + approval_notes. Numeric metadata (discount, terms, volume,
+approved) is stored in the payload so the retriever can pre-filter on it.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ def _read_contract_text(path: str) -> str:
 
 
 def _build_document(row: dict, contract_text: str) -> str:
-    """Zbuduj tekst dokumentu do embeddingu: metadane + tresc + notatka."""
+    """Build the document text to embed: metadata + contract text + decision note."""
     return (
         f"Klient: {row['client_name']}\n"
         f"Produkt: {row['product']}\n"
@@ -81,7 +81,7 @@ def _to_metadata(row: dict) -> dict:
 
 
 def build_index(reset: bool = True) -> int:
-    """Zbuduj (od zera) kolekcje Chroma z kontraktow. Zwraca liczbe dokumentow."""
+    """Build the Chroma collection from scratch. Returns the document count."""
     rows = _load_rows()
 
     client = chromadb.PersistentClient(path=CHROMA_DIR)
@@ -112,6 +112,6 @@ def build_index(reset: bool = True) -> int:
 
 
 def get_collection():
-    """Zwroc istniejaca kolekcje Chroma (do uzycia w retrieverze)."""
+    """Return the existing Chroma collection (used by the retriever)."""
     client = chromadb.PersistentClient(path=CHROMA_DIR)
     return client.get_collection(COLLECTION_NAME)

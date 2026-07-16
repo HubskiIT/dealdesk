@@ -1,7 +1,7 @@
-"""Klient embeddingow (OpenAI text-embedding-3-small).
+"""Embedding client (OpenAI text-embedding-3-small).
 
-Wydzielony do osobnego modulu, zeby latwo bylo podmienic providera (np. Voyage AI)
-bez dotykania ingest/retriever.
+Isolated in its own module so the provider can be swapped (e.g. for Voyage AI)
+without touching ingest/retriever.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ def _get_client() -> OpenAI:
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
-    """Zwroc embeddingi dla listy tekstow."""
+    """Return embeddings for a list of texts."""
     if not texts:
         return []
     resp = _get_client().embeddings.create(model=EMBEDDING_MODEL, input=texts)
@@ -33,5 +33,5 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
 
 
 def embed_text(text: str) -> list[float]:
-    """Zwroc embedding dla pojedynczego tekstu."""
+    """Return the embedding for a single text."""
     return embed_texts([text])[0]

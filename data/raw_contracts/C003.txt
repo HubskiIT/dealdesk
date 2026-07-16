@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C003
+
+Klient: SecureNet Polska, branza: Cyberbezpieczenstwo (ochrona endpointow).
+Przedmiot umowy: abonament API (limit zapytan miesiecznych), wolumen 120 jednostek, wartosc kontraktu 15,229 PLN.
+
+Warunki handlowe: rabat 9.9% od ceny cennikowej, termin platnosci 60 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Klient porownywal oferty trzech dostawcow i negocjowal glownie cene jednostkowa.
+
+Decyzja: Warunki zgodne z cennikiem i polityka rabatowa; wolumen 120 jednostek uzasadnia udzielony rabat 9.9%.
+Data podpisania / decyzji: 2025-06-27.

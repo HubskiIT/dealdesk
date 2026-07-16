@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C013
+
+Klient: AnalizaPlus S.A., branza: Analityka danych i BI.
+Przedmiot umowy: dostawa sprzetu i serwis, wolumen 1000 jednostek, wartosc kontraktu 847,194 PLN.
+
+Warunki handlowe: rabat 6.6% od ceny cennikowej, termin platnosci 30 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Klient porownywal oferty trzech dostawcow i negocjowal glownie cene jednostkowa.
+
+Decyzja: Wysoki wolumen (1000 jednostek) i termin platnosci 30 dni kompensuja rabat 6.6% - zatwierdzono zgodnie z polityka.
+Data podpisania / decyzji: 2024-08-28.

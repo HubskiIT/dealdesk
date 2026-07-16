@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C039
+
+Klient: ProjektHub Sp.k., branza: SaaS B2B (narzedzia do zarzadzania projektami).
+Przedmiot umowy: abonament API (limit zapytan miesiecznych), wolumen 600 jednostek, wartosc kontraktu 146,653 PLN.
+
+Warunki handlowe: rabat 18.4% od ceny cennikowej, termin platnosci 30 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Klient porownywal oferty trzech dostawcow i negocjowal glownie cene jednostkowa.
+
+Decyzja: Precedens z podobnym klientem w tej samej branzy; warunki analogiczne, zatwierdzono na poziomie dyrektora regionu.
+Data podpisania / decyzji: 2025-01-13.

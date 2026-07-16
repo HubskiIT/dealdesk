@@ -1,4 +1,4 @@
-"""Uruchamialny skrypt budujacy indeks wektorowy od zera.
+"""Runnable script that builds the vector index from scratch.
 
 Usage:
     python scripts/build_index.py
@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Umozliwia uruchomienie jako `python scripts/build_index.py` z roota repo.
+# Allows running as `python scripts/build_index.py` from the repo root.
 sys.path.insert(0, ".")
 
 from pipeline.ingest import build_index  # noqa: E402

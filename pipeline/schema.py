@@ -1,4 +1,4 @@
-"""Wspoldzielone modele danych (Pydantic) dla DealDesk."""
+"""Shared Pydantic data models for DealDesk."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 
 class Offer(BaseModel):
-    """Nowa oferta handlowa wprowadzana z UI / test_cases."""
+    """A new sales offer entered via the UI / test cases."""
 
     client_name: str
     product: str
@@ -18,7 +18,7 @@ class Offer(BaseModel):
     contract_value: float = Field(ge=0)
 
     def to_description(self) -> str:
-        """Krotki opis tekstowy oferty uzywany do wyszukiwania wektorowego."""
+        """Short textual description of the offer, used for vector search."""
         return (
             f"Klient: {self.client_name}. Produkt: {self.product}. "
             f"Rabat: {self.discount_pct}%. Termin platnosci: {self.payment_terms_days} dni. "
@@ -39,7 +39,7 @@ class CounterProposal(BaseModel):
 
 
 class EvaluationResult(BaseModel):
-    """Ustrukturyzowany wynik oceny oferty (sekcja 4.4 specyfikacji)."""
+    """Structured offer evaluation result (spec section 4.4)."""
 
     decision: Literal["approve", "escalate", "counter_propose"]
     confidence: float = Field(ge=0, le=1)
@@ -50,7 +50,7 @@ class EvaluationResult(BaseModel):
 
 
 class RetrievedContract(BaseModel):
-    """Kontrakt zwrocony przez retriever, z pelnym kompletem metadanych i tresci."""
+    """A contract returned by the retriever, with full metadata and text."""
 
     contract_id: str
     client_name: str

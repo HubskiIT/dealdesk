@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C035
+
+Klient: WiedzaOnline Group, branza: Edukacja korporacyjna / e-learning.
+Przedmiot umowy: platforma szkoleniowa (per uzytkownik), wolumen 800 jednostek, wartosc kontraktu 303,683 PLN.
+
+Warunki handlowe: rabat 9.1% od ceny cennikowej, termin platnosci 45 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Negocjacje trwaly szesc tygodni; klient wymagal dodatkowych gwarancji SLA.
+
+Decyzja: Warunki zgodne z cennikiem i polityka rabatowa; wolumen 800 jednostek uzasadnia udzielony rabat 9.1%.
+Data podpisania / decyzji: 2025-08-15.

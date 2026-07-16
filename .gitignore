@@ -3,6 +3,4 @@
 __pycache__/
 *.pyc
 .chroma/
-data/raw_contracts/
-data/contracts.csv
 .DS_Store

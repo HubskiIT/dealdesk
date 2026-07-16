@@ -1,11 +1,15 @@
-"""Orkiestracja oceny: retrieval precedensow -> budowa promptu -> LLM -> walidacja.
+"""Evaluation orchestration: retrieve precedents -> build prompt -> LLM -> validate.
 
-Glowne wejscie: evaluate_offer(offer) -> EvaluationResult.
+Main entry point: evaluate_offer(offer) -> EvaluationResult.
+
+With DEALDESK_DEMO=1 the whole pipeline runs locally (rule-based, no API calls)
+via pipeline.demo -- see that module for details.
 """
 
 from __future__ import annotations
 
 from pipeline import llm_client
+from pipeline.demo import evaluate_offer_demo, is_demo_mode
 from pipeline.policy import POLICY_TEXT, policy_flags
 from pipeline.retriever import find_similar_contracts
 from pipeline.schema import EvaluationResult, Offer, RetrievedContract, SimilarContract
@@ -61,7 +65,10 @@ def _format_offer(offer: Offer) -> str:
 
 
 def evaluate_offer(offer: Offer, k: int = 5) -> EvaluationResult:
-    """Pelna ocena oferty: pobierz precedensy, zbuduj prompt, wywolaj LLM, zwaliduj."""
+    """Full offer evaluation: retrieve precedents, build prompt, call LLM, validate."""
+    if is_demo_mode():
+        return evaluate_offer_demo(offer, k=k)
+
     contracts = find_similar_contracts(offer, k=k)
 
     retrieved_block = (
@@ -81,13 +88,13 @@ def evaluate_offer(offer: Offer, k: int = 5) -> EvaluationResult:
 
     result = llm_client.evaluate(system_prompt, user_prompt)
 
-    # Uzupelnij similarity_score z retrievera, jesli model go nie wypelnil trafnie.
+    # Backfill similarity scores from the retriever where the model left them empty.
     score_by_id = {c.contract_id: c.similarity_score for c in contracts}
     for sc in result.similar_contracts:
         if sc.contract_id in score_by_id and not sc.similarity_score:
             sc.similarity_score = score_by_id[sc.contract_id]
 
-    # Gwarancja: jesli model nie podal precedensow, dołoz top-k z retrievera.
+    # Guarantee: if the model cited no precedents, fall back to the retriever's top-k.
     if not result.similar_contracts and contracts:
         result.similar_contracts = [
             SimilarContract(

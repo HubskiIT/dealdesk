@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C014
+
+Klient: SecureNet Group, branza: Cyberbezpieczenstwo (ochrona endpointow).
+Przedmiot umowy: abonament API (limit zapytan miesiecznych), wolumen 200 jednostek, wartosc kontraktu 58,889 PLN.
+
+Warunki handlowe: rabat 1.9% od ceny cennikowej, termin platnosci 60 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Negocjacje trwaly szesc tygodni; klient wymagal dodatkowych gwarancji SLA.
+
+Decyzja: Wysoki wolumen (200 jednostek) i termin platnosci 60 dni kompensuja rabat 1.9% - zatwierdzono zgodnie z polityka.
+Data podpisania / decyzji: 2023-07-06.

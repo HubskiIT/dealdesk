@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C037
+
+Klient: TransPol Group, branza: Logistyka i dostawy.
+Przedmiot umowy: abonament API (limit zapytan miesiecznych), wolumen 80 jednostek, wartosc kontraktu 21,221 PLN.
+
+Warunki handlowe: rabat 4.1% od ceny cennikowej, termin platnosci 60 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Klient strategiczny z potencjalem rozszerzenia na kolejne spolki grupy.
+
+Decyzja: Wysoki wolumen (80 jednostek) i termin platnosci 60 dni kompensuja rabat 4.1% - zatwierdzono zgodnie z polityka.
+Data podpisania / decyzji: 2024-01-07.

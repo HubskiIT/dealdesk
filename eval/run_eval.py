@@ -1,4 +1,4 @@
-"""Przepusc data/test_cases.csv przez pipeline i policz accuracy decyzji.
+"""Run data/test_cases.csv through the pipeline and compute decision accuracy.
 
 Usage:
     python eval/run_eval.py
@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 load_dotenv()
 sys.path.insert(0, ".")
 
+from pipeline.demo import is_demo_mode  # noqa: E402
 from pipeline.evaluator import evaluate_offer  # noqa: E402
 from pipeline.schema import Offer  # noqa: E402
 
@@ -28,9 +29,18 @@ def _load_cases() -> list[dict]:
 
 
 def main():
-    if not (os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("OPENAI_API_KEY")):
-        print("ERROR: ustaw ANTHROPIC_API_KEY i OPENAI_API_KEY w .env.", file=sys.stderr)
+    if not is_demo_mode() and not (
+        os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("OPENAI_API_KEY")
+    ):
+        print(
+            "ERROR: ustaw ANTHROPIC_API_KEY i OPENAI_API_KEY w .env, "
+            "albo uruchom w trybie demo: DEALDESK_DEMO=1 python eval/run_eval.py",
+            file=sys.stderr,
+        )
         sys.exit(1)
+
+    if is_demo_mode():
+        print("Tryb demo: ocena regulowa bez wywolan API (baseline).")
 
     cases = _load_cases()
     results = []

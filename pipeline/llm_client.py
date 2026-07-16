@@ -1,7 +1,7 @@
-"""Wrapper na Claude API wymuszajacy ustrukturyzowany output przez tool use.
+"""Claude API wrapper that enforces structured output via tool use.
 
-Uzywamy natywnego tool use Claude (tool_choice wymuszony), zeby model zwrocil
-argumenty zgodne ze schematem EvaluationResult, ktore nastepnie walidujemy Pydantic.
+We use Claude's native tool use with a forced tool_choice so the model returns
+arguments matching the EvaluationResult schema, then validate them with Pydantic.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pipeline.schema import EvaluationResult
 
 MODEL = os.environ.get("DEALDESK_MODEL", "claude-sonnet-4-5-20250929")
 
-# Schemat narzedzia = schemat EvaluationResult (sekcja 4.4).
+# Tool schema mirrors EvaluationResult (spec section 4.4).
 EVALUATION_TOOL = {
     "name": "zapisz_ocene_oferty",
     "description": "Zapisz ustrukturyzowana ocene oferty handlowej wraz z uzasadnieniem i precedensami.",
@@ -84,7 +84,7 @@ def _get_client() -> anthropic.Anthropic:
 
 
 def evaluate(system_prompt: str, user_prompt: str, max_retries: int = 1) -> EvaluationResult:
-    """Wywolaj Claude z wymuszonym tool use i zwaliduj wynik jako EvaluationResult."""
+    """Call Claude with forced tool use and validate the result as EvaluationResult."""
     last_err: Exception | None = None
     for attempt in range(max_retries + 1):
         resp = _get_client().messages.create(
@@ -103,7 +103,7 @@ def evaluate(system_prompt: str, user_prompt: str, max_retries: int = 1) -> Eval
             return EvaluationResult.model_validate(tool_use.input)
         except ValidationError as e:
             last_err = e
-            # Przy ponowieniu dolaczamy komunikat bledu do promptu.
+            # On retry, append the validation error to the prompt so the model can fix it.
             user_prompt = (
                 f"{user_prompt}\n\nUWAGA: poprzednia odpowiedz nie przeszla walidacji: "
                 f"{json.dumps(json.loads(e.json()), ensure_ascii=False)}. Popraw i zwroc ponownie."

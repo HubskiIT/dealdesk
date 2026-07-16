@@ -1,9 +1,10 @@
-"""Testy jednostkowe nie wymagajace wywolan API (policy + schema + formatowanie)."""
+"""Unit tests requiring no API calls (policy + schema + demo-mode pipeline)."""
 
 import sys
 
 sys.path.insert(0, ".")
 
+from pipeline.demo import evaluate_offer_demo, find_similar_contracts_demo  # noqa: E402
 from pipeline.policy import (  # noqa: E402
     DISCOUNT_AUTO_APPROVE_MAX,
     policy_flags,
@@ -46,6 +47,50 @@ def test_offer_description_contains_key_fields():
     )
     desc = offer.to_description()
     assert "15" in desc and "45" in desc and "300" in desc
+
+
+def _sample_offer(**overrides) -> Offer:
+    base = dict(
+        client_name="Acme",
+        product="licencja SaaS (subskrypcja roczna)",
+        discount_pct=5,
+        payment_terms_days=30,
+        volume=200,
+        contract_value=100000,
+    )
+    base.update(overrides)
+    return Offer(**base)
+
+
+def test_demo_retrieval_returns_ranked_contracts():
+    contracts = find_similar_contracts_demo(_sample_offer(), k=5)
+    assert len(contracts) == 5
+    scores = [c.similarity_score for c in contracts]
+    assert scores == sorted(scores, reverse=True)
+
+
+def test_demo_low_discount_approves():
+    result = evaluate_offer_demo(_sample_offer(discount_pct=5))
+    assert result.decision == "approve"
+    assert len(result.similar_contracts) >= 2
+
+
+def test_demo_long_terms_escalates():
+    result = evaluate_offer_demo(_sample_offer(payment_terms_days=90))
+    assert result.decision == "escalate"
+
+
+def test_demo_high_discount_low_volume_escalates():
+    result = evaluate_offer_demo(_sample_offer(discount_pct=32, volume=100))
+    assert result.decision == "escalate"
+
+
+def test_demo_counter_proposal_filled_only_when_countering():
+    result = evaluate_offer_demo(_sample_offer(discount_pct=22, volume=300))
+    if result.decision == "counter_propose":
+        assert result.counter_proposal is not None
+    else:
+        assert result.counter_proposal is None
 
 
 def test_evaluation_result_validates():

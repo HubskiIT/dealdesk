@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C026
+
+Klient: MarketBot Sp.k., branza: Marketing automation.
+Przedmiot umowy: wsparcie techniczne premium, wolumen 1000 jednostek, wartosc kontraktu 493,466 PLN.
+
+Warunki handlowe: rabat 0.4% od ceny cennikowej, termin platnosci 45 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Negocjacje trwaly szesc tygodni; klient wymagal dodatkowych gwarancji SLA.
+
+Decyzja: Warunki zgodne z cennikiem i polityka rabatowa; wolumen 1000 jednostek uzasadnia udzielony rabat 0.4%.
+Data podpisania / decyzji: 2023-08-12.

@@ -1,8 +1,8 @@
-"""Wyszukiwanie podobnych kontraktow w bazie wektorowej (Chroma).
+"""Similar-contract search in the vector store (Chroma).
 
-Podejscie hybrydowe: opcjonalny pre-filtr metadanych (zblizony zakres wolumenu),
-a nastepnie wektorowy similarity search po opisie oferty. Jesli pre-filtr zwroci
-za malo wynikow, degradujemy sie do czystego similarity search bez filtra.
+Hybrid approach: an optional metadata pre-filter (comparable volume range),
+followed by vector similarity search over the offer description. If the
+pre-filter returns too few results, we fall back to pure similarity search.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from pipeline.embeddings import embed_text
 from pipeline.ingest import get_collection
 from pipeline.schema import Offer, RetrievedContract
 
-# Szerokosc okna wolumenu przy pre-filtrze (np. 0.5 => wolumen w zakresie [0.5x, 2x]).
+# Volume window width for the pre-filter (0.5 => volume within [0.5x, 2x]).
 VOLUME_WINDOW_FACTOR = 0.5
 
 
@@ -28,7 +28,7 @@ def _rows_to_contracts(result: dict) -> list[RetrievedContract]:
     metadatas = (result.get("metadatas") or [[]])[0]
     distances = (result.get("distances") or [[]])[0]
     for meta, dist in zip(metadatas, distances):
-        # Chroma zwraca dystans cosinusowy (0 = identyczne). similarity = 1 - dist.
+        # Chroma returns cosine distance (0 = identical); similarity = 1 - distance.
         similarity = 1.0 - float(dist) if dist is not None else 0.0
         contracts.append(
             RetrievedContract(
@@ -50,7 +50,7 @@ def _rows_to_contracts(result: dict) -> list[RetrievedContract]:
 
 
 def find_similar_contracts(offer: Offer, k: int = 5, use_prefilter: bool = True) -> list[RetrievedContract]:
-    """Znajdz k najbardziej podobnych kontraktow do podanej oferty."""
+    """Find the k contracts most similar to the given offer."""
     collection = get_collection()
     query_embedding = embed_text(offer.to_description())
 
@@ -59,7 +59,7 @@ def find_similar_contracts(offer: Offer, k: int = 5, use_prefilter: bool = True)
     if where is not None:
         result = collection.query(query_embeddings=[query_embedding], n_results=k, where=where)
         contracts = _rows_to_contracts(result)
-        # Jesli pre-filtr zwrocil zbyt malo, dopelnij czystym wyszukiwaniem.
+        # If the pre-filter returned too few results, fall back to unfiltered search.
         if len(contracts) < min(k, 2):
             result = collection.query(query_embeddings=[query_embedding], n_results=k)
             contracts = _rows_to_contracts(result)

@@ -1,0 +1,12 @@
+NOTATKA HANDLOWA - KONTRAKT C007
+
+Klient: SzkolPro Sp. z o.o., branza: Edukacja korporacyjna / e-learning.
+Przedmiot umowy: abonament API (limit zapytan miesiecznych), wolumen 400 jednostek, wartosc kontraktu 99,666 PLN.
+
+Warunki handlowe: rabat 13.4% od ceny cennikowej, termin platnosci 45 dni
+od daty wystawienia faktury. Umowa zawarta na okres 12 miesiecy z opcja przedluzenia.
+
+Kontekst negocjacji: Negocjacje trwaly szesc tygodni; klient wymagal dodatkowych gwarancji SLA.
+
+Decyzja: Wysoki wolumen (400 jednostek) i termin platnosci 45 dni kompensuja rabat 13.4% - zatwierdzono zgodnie z polityka.
+Data podpisania / decyzji: 2023-08-01.
